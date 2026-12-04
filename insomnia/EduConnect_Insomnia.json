@@ -1,0 +1,604 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-04T11:53:52.319705+00:00",
+  "__export_source": "EduConnect",
+  "resources": [
+    {
+      "_id": "__WORKSPACE_ID__",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "EduConnect API",
+      "scope": "collection",
+      "description": "Banco de Dados I - Case 04"
+    },
+    {
+      "_id": "__BASE_ENVIRONMENT_ID__",
+      "_type": "environment",
+      "parentId": "__WORKSPACE_ID__",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://127.0.0.1:8080",
+        "api_key": "educonnect-demo-local-2026",
+        "participante_id": "1",
+        "evento_id": "2",
+        "inscricao_id": "999999",
+        "participante_teste_id": "999999",
+        "evento_teste_id": "999999"
+      }
+    },
+    {
+      "_id": "fld_7f2da52ee0b246e1accc4c948d56f518",
+      "_type": "request_group",
+      "parentId": "__WORKSPACE_ID__",
+      "name": "Sistema",
+      "environment": {}
+    },
+    {
+      "_id": "req_88018b8e0f4c41d98d45c8382e8cbbb5",
+      "_type": "request",
+      "parentId": "fld_7f2da52ee0b246e1accc4c948d56f518",
+      "name": "GET /",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_bcc3a62866884082bcfdff554b8ceb92",
+      "_type": "request",
+      "parentId": "fld_7f2da52ee0b246e1accc4c948d56f518",
+      "name": "GET /health",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/health",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "fld_54c87e1c984b4a3e95d29c5597c18157",
+      "_type": "request_group",
+      "parentId": "__WORKSPACE_ID__",
+      "name": "Participantes",
+      "environment": {}
+    },
+    {
+      "_id": "req_7e78dbdf47bb4b7faa1d3456d18d7bba",
+      "_type": "request",
+      "parentId": "fld_54c87e1c984b4a3e95d29c5597c18157",
+      "name": "POST /participantes",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/participantes",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Participante Teste\",\n  \"email\": \"participante.teste@example.com\"\n}"
+      },
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_83ef1a6218dd4b7c86f0a6f1f7b657e2",
+      "_type": "request",
+      "parentId": "fld_54c87e1c984b4a3e95d29c5597c18157",
+      "name": "GET /participantes",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/participantes",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "req_280f71f0bead4edb8723c9203ee8e92b",
+      "_type": "request",
+      "parentId": "fld_54c87e1c984b4a3e95d29c5597c18157",
+      "name": "PUT /participantes/{participante_id}",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/participantes/{{ _.participante_teste_id }}",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Participante Teste\",\n  \"email\": \"participante.teste@example.com\"\n}"
+      },
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_95e4a93cab0a466790ce90565c19dd1a",
+      "_type": "request",
+      "parentId": "fld_54c87e1c984b4a3e95d29c5597c18157",
+      "name": "DELETE /participantes/{participante_id}",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/participantes/{{ _.participante_teste_id }}",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_bc0eeaef92ea41469d261e374359984e",
+      "_type": "request",
+      "parentId": "fld_54c87e1c984b4a3e95d29c5597c18157",
+      "name": "GET /participantes/{participante_id}/inscricoes",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/participantes/{{ _.participante_id }}/inscricoes",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "fld_1592c0b6a7d6443a85753273f9217df3",
+      "_type": "request_group",
+      "parentId": "__WORKSPACE_ID__",
+      "name": "Eventos",
+      "environment": {}
+    },
+    {
+      "_id": "req_c8acceaf00344750bb0cc942aeb49147",
+      "_type": "request",
+      "parentId": "fld_1592c0b6a7d6443a85753273f9217df3",
+      "name": "POST /eventos",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/eventos",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Workshop de Inteligencia Artificial\",\n  \"inicio\": \"2027-03-15T08:00:00\",\n  \"fim\": \"2027-03-15T12:00:00\",\n  \"capacidade\": 30\n}"
+      },
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_698c5b1c58024c169b0dba063d7d2834",
+      "_type": "request",
+      "parentId": "fld_1592c0b6a7d6443a85753273f9217df3",
+      "name": "GET /eventos",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "req_e3fab0d4abc74aac8fd421ee921625f2",
+      "_type": "request",
+      "parentId": "fld_1592c0b6a7d6443a85753273f9217df3",
+      "name": "GET /eventos/disponiveis",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos/disponiveis",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "req_a741dc829a71494382ea143b2a38fdb6",
+      "_type": "request",
+      "parentId": "fld_1592c0b6a7d6443a85753273f9217df3",
+      "name": "PATCH /eventos/{evento_id}/abrir",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_teste_id }}/abrir",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_e920fda3bb2f4f8d9c2a78ac2a249a95",
+      "_type": "request",
+      "parentId": "fld_1592c0b6a7d6443a85753273f9217df3",
+      "name": "PUT /eventos/{evento_id}",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_teste_id }}",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Workshop de Inteligencia Artificial\",\n  \"inicio\": \"2027-03-15T08:00:00\",\n  \"fim\": \"2027-03-15T12:00:00\",\n  \"capacidade\": 30\n}"
+      },
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_7f07620054ce432e93178c73c86ec361",
+      "_type": "request",
+      "parentId": "fld_1592c0b6a7d6443a85753273f9217df3",
+      "name": "DELETE /eventos/{evento_id}",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_teste_id }}",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_b08b999b347542919d23bd6d0e7a38b5",
+      "_type": "request",
+      "parentId": "fld_1592c0b6a7d6443a85753273f9217df3",
+      "name": "GET /eventos/{evento_id}/participantes",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos/{{ _.evento_id }}/participantes",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "fld_b3132dddf34e4ac7b26678ad2f7d930a",
+      "_type": "request_group",
+      "parentId": "__WORKSPACE_ID__",
+      "name": "Inscricoes",
+      "environment": {}
+    },
+    {
+      "_id": "req_2f2e603bcc2e45138d5c0206106c99a3",
+      "_type": "request",
+      "parentId": "fld_b3132dddf34e4ac7b26678ad2f7d930a",
+      "name": "POST /inscricoes",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"participante_id\": 4,\n  \"evento_id\": 2\n}"
+      },
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "req_297f6acc20b04fc8bce13b4e642d4809",
+      "_type": "request",
+      "parentId": "fld_b3132dddf34e4ac7b26678ad2f7d930a",
+      "name": "PATCH /inscricoes/{inscricao_id}/cancelar",
+      "description": "Rota do EduConnect. Operacao de escrita. Use registros de teste e ajuste os IDs antes do envio.",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/inscricoes/{{ _.inscricao_id }}/cancelar",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [],
+      "authentication": {}
+    },
+    {
+      "_id": "fld_0f866f64623c49dbb23f8cb6b7e8a982",
+      "_type": "request_group",
+      "parentId": "__WORKSPACE_ID__",
+      "name": "Relatorios",
+      "environment": {}
+    },
+    {
+      "_id": "req_47405721a7c046dbb800478ce3841305",
+      "_type": "request",
+      "parentId": "fld_0f866f64623c49dbb23f8cb6b7e8a982",
+      "name": "GET /relatorios/confirmados",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/confirmados",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "req_a7c855e9421349aea592cbb92d921d76",
+      "_type": "request",
+      "parentId": "fld_0f866f64623c49dbb23f8cb6b7e8a982",
+      "name": "GET /relatorios/vagas",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/vagas",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "req_ca0cbd8bcb7047fbbba8065b2513fb85",
+      "_type": "request",
+      "parentId": "fld_0f866f64623c49dbb23f8cb6b7e8a982",
+      "name": "GET /relatorios/sem-inscricoes",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/sem-inscricoes",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "req_647c8691d81d47538e9635e38958dd98",
+      "_type": "request",
+      "parentId": "fld_0f866f64623c49dbb23f8cb6b7e8a982",
+      "name": "GET /relatorios/multiplos-eventos",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/multiplos-eventos",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "req_dd6acfbf09434d1ab501506d7dcb3cac",
+      "_type": "request",
+      "parentId": "fld_0f866f64623c49dbb23f8cb6b7e8a982",
+      "name": "GET /relatorios/lotados",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/lotados",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [
+        {
+          "name": "limite",
+          "value": "100",
+          "disabled": false
+        },
+        {
+          "name": "offset",
+          "value": "0",
+          "disabled": false
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "fld_955d6e2fe186418a912b3f3e82d2b18f",
+      "_type": "request_group",
+      "parentId": "__WORKSPACE_ID__",
+      "name": "Auditoria",
+      "environment": {}
+    },
+    {
+      "_id": "req_c1d7df6426ac49ee8b7de71109f11576",
+      "_type": "request",
+      "parentId": "fld_955d6e2fe186418a912b3f3e82d2b18f",
+      "name": "GET /auditoria/integridade",
+      "description": "Rota do EduConnect.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/auditoria/integridade",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{ _.api_key }}"
+        }
+      ],
+      "body": {},
+      "parameters": [],
+      "authentication": {}
+    }
+  ]
+}

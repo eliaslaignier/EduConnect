@@ -1,0 +1,33 @@
+# Credenciais e variaveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Arquivos Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs e arquivos temporarios
+*.log
+*.tmp
+
+# Configuracoes locais
+.vscode/
+.idea/
+
+# Cache de testes
+.pytest_cache/
+.coverage
+# Backups e arquivos sensiveis
+*.bak
+*backup*.sql
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
