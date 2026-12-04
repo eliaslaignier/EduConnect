@@ -89,6 +89,7 @@ O arquivo .env.example apresenta as variáveis disponíveis.
 
 - [Modelo conceitual](docs/modelo_conceitual.md)
 - [Modelo lógico](docs/modelo_logico.md)
+- [Modelo físico](database/01_schema.sql)
 
 Entidades:
 
@@ -134,6 +135,19 @@ O projeto utiliza mecanismos complementares de proteção:
 - Exclusão de credenciais privadas e backups pelo Git.
 
 Essas medidas reduzem riscos, mas não representam garantia de invulnerabilidade.
+
+### Auditoria de dependências e imagens
+
+As dependências Python foram verificadas com pip-audit.
+As imagens Docker foram verificadas com Trivy.
+
+Foram aplicadas atualizações do pip, dos pacotes Debian
+e dos pacotes Alpine durante a construção das imagens.
+
+Os resultados, limitações e riscos residuais estão
+descritos no relatório de auditoria de segurança.
+
+- [Auditoria de segurança](docs/auditoria_seguranca.md)
 
 ## 10. Controle de concorrência
 
@@ -195,6 +209,66 @@ Testes realizados durante o desenvolvimento e a validação final em dezembro de
 O teste de carga comprova o comportamento do controle de requisições. As respostas HTTP 429 representam requisições limitadas, não consultas processadas pelo banco.
 
 Os resultados correspondem aos cenários testados e não constituem uma auditoria externa independente.
+
+### Validação complementar
+
+| Teste | Resultado |
+|---|---|
+| Validação das 22 rotas | Aprovada em ambiente isolado |
+| Datas fora do intervalo suportado | HTTP 422 |
+| Esgotamento do pool de conexões | HTTP 503 controlado |
+| Recuperação após liberação de conexão | HTTP 200 |
+| Falha durante transação | Rollback aprovado |
+| Encerramento antes do COMMIT | Nenhuma alteração parcial persistida |
+| Carga sustentada | 1550 requisições |
+| Requisições atendidas | 1007 HTTP 200 |
+| Requisições limitadas | 543 HTTP 429 |
+| Erros HTTP 500 durante a carga | 0 |
+| Falhas de conexão durante a carga | 0 |
+| Latência média em operação normal | 22,67 ms |
+| Latência média durante sobrecarga | 25,11 ms |
+| Latência média após recuperação | 19,98 ms |
+| Inconsistências após os testes | 0 |
+
+A carga sustentada incluiu 30 segundos de sobrecarga,
+com aproximadamente 50 requisições por segundo.
+
+A latência foi calculada sobre as respostas HTTP 200.
+
+Os resultados demonstram estabilidade nos cenários
+avaliados, sem garantir capacidade ilimitada.
+
+### Regressão funcional definitiva
+
+Validação realizada em 4 de dezembro de 2026:
+
+- 38 testes HTTP aprovados.
+- 22 rotas distintas verificadas.
+- 8 testes unitários de validação temporal aprovados.
+- Nenhum erro HTTP 500 durante a regressão.
+- Zero inconsistências detectadas.
+- Instalação isolada sem credenciais particulares.
+- Ambiente original preservado.
+
+As datas dos eventos devem possuir precisão de
+segundos inteiros, sem frações ou fuso horário,
+respeitando o intervalo de anos de 1000 a 9999.
+
+Para reproduzir a regressão, execute na raiz do projeto:
+
+```bash
+python tests/regressao_final.py
+```
+
+O teste requer Docker, Git, Python 3.9 ou superior
+e a porta local 8081 disponível.
+
+O script cria um ambiente independente e remove
+somente os recursos temporários ao final.
+
+Os relatórios foram verificados quanto à disponibilidade.
+Os testes não constituem garantia de invulnerabilidade
+ou cobertura exaustiva de todos os cenários possíveis.
 
 ## 13. Rotas da API
 
@@ -275,10 +349,11 @@ Os IDs 999999 são marcadores iniciais que devem ser substituídos pelos IDs ret
 | database/03_consultas.sql | Consultas e relatórios |
 | database/04_permissoes.sql | Privilégios do usuário da API |
 | database/05_migracao_triggers.sql | Migração para bancos anteriores |
+| database/06_migracao_datas.sql | Restrição do intervalo de datas em bancos anteriores |
 
 Os scripts 01, 02 e 04 são executados automaticamente na inicialização de um volume novo.
 
-O script 05 não precisa ser executado em instalações novas.
+Os scripts 05 e 06 não precisam ser executados em instalações novas.
 
 ## 16. Estrutura do projeto
 

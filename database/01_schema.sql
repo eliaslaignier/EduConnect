@@ -58,6 +58,12 @@ CREATE TABLE evento (
     CONSTRAINT ck_evento_periodo
         CHECK (fim > inicio),
 
+    CONSTRAINT ck_evento_datas
+        CHECK (
+            YEAR(inicio) BETWEEN 1000 AND 9999
+            AND YEAR(fim) BETWEEN 1000 AND 9999
+        ),
+
     CONSTRAINT ck_evento_capacidade
         CHECK (capacidade > 0),
 

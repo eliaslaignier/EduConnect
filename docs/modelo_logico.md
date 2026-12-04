@@ -41,6 +41,7 @@ erDiagram
 - CHECK: nome com pelo menos 2 caracteres
 - CHECK: titulo com pelo menos 3 caracteres
 - CHECK: fim maior que inicio
+- CHECK: anos entre 1000 e 9999
 - CHECK: capacidade maior que zero
 - CHECK: confirmados menor ou igual a capacidade
 

@@ -35,6 +35,16 @@ class EventoCreate(SchemaBase):
                 "Informe datas sem fuso horario"
             )
 
+        if self.inicio.year < 1000 or self.fim.year < 1000:
+            raise ValueError(
+                "Datas devem estar entre os anos 1000 e 9999"
+            )
+
+        if self.inicio.microsecond or self.fim.microsecond:
+            raise ValueError(
+                "Informe datas com precisao de segundos inteiros"
+            )
+
         if self.fim <= self.inicio:
             raise ValueError(
                 "O fim deve ser posterior ao inicio"
